@@ -1,32 +1,46 @@
-import './components.css';
+/**
+ * FeatureSection - Highlights key features of the platform
+ * @component
+ */
+function FeatureSection() {
+  const features = [
+    {
+      icon: '📦',
+      title: 'Complete Inventory',
+      description: 'View all products with detailed specifications and availability',
+    },
+    {
+      icon: '💰',
+      title: 'Transparent Pricing',
+      description: 'Clear, upfront pricing for all items with no hidden fees',
+    },
+    {
+      icon: '🔒',
+      title: 'Secure Ordering',
+      description: 'Your business data is protected with enterprise-grade security',
+    },
+    {
+      icon: '⚡',
+      title: 'Quick Updates',
+      description: 'Real-time inventory updates for accurate stock information',
+    },
+  ];
 
-const features = [
-  {
-    title: 'Business-ready listings',
-    description: 'Showcase clear pricing, stock, and description for every product so buyers can decide fast.',
-  },
-  {
-    title: 'Simple inventory control',
-    description: 'Manage products from one dashboard with create, edit, and remove capabilities.',
-  },
-  {
-    title: 'Trusted buying experience',
-    description: 'Provide a professional storefront that communicates quality and reliability.',
-  },
-];
-
-export default function FeatureSection() {
   return (
-    <section className="feature-section">
-      {features.map((item) => (
-        <div className="feature-card" key={item.title}>
-          <div className="feature-mark">✓</div>
-          <div>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-          </div>
+    <section className="features-section">
+      <div className="container">
+        <div className="features-grid">
+          {features.map((feature, index) => (
+            <div key={index} className="feature-card">
+              <div className="feature-icon">{feature.icon}</div>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
     </section>
   );
 }
+
+export default FeatureSection;
